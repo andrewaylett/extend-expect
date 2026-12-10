@@ -43,7 +43,7 @@
     "@tsconfig/node20": "20.1.11",
     "@types/node": "26.6.11",
     "downgrade-build": "1.0.0",
-    "eslint": "8.57.1",
+    "eslint": "10.16.0",
     "eslint-config-andrewaylett": "3.1.0",
     "expect": "30.5.2",
     "jest-matcher-utils": "30.5.2",
