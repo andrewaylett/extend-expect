@@ -32,10 +32,13 @@
 
 import { test } from 'node:test';
 
-import { extend } from 'extend-expect';
-import { AsyncExpectationResult, SyncExpectationResult } from 'expect';
-
-import type { MatchersFor, MatcherContext } from 'extend-expect';
+// The package under test refers to itself by name; it isn't its own dependency.
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { extend, type MatchersFor, type MatcherContext } from 'extend-expect';
+import {
+    type AsyncExpectationResult,
+    type SyncExpectationResult,
+} from 'expect';
 
 export interface DummyMatchers {
     isAnAsyncBoolean(expected: boolean): Promise<void>;
@@ -62,10 +65,10 @@ async function isAnAsyncBoolean(
         };
     }
 
-    return Promise.resolve({
+    return {
         pass: expected === received,
         message: () => 'Both booleans',
-    });
+    };
 }
 
 function isASyncBoolean(

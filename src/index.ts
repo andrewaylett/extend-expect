@@ -14,21 +14,14 @@
  * limitations under the License.
  */
 
-import { expect as originalExpect } from 'expect';
-
-import type {
-    AsymmetricMatchers,
-    AsyncExpectationResult,
-    BaseExpect,
-    Expect as RawExpect,
-    MatcherContext,
-    SyncExpectationResult,
-} from 'expect';
-
-export type {
-    MatcherContext,
-    SyncExpectationResult,
-    AsyncExpectationResult,
+import {
+    expect as originalExpect,
+    type AsymmetricMatchers,
+    type AsyncExpectationResult,
+    type BaseExpect,
+    type Expect as RawExpect,
+    type MatcherContext,
+    type SyncExpectationResult,
 } from 'expect';
 
 /**
@@ -119,6 +112,8 @@ export type Promisible<T> = {
 export type ExtendedExpect<
     Functions,
     Original extends RawExpect = RawExpect,
+    // `T` mirrors the signature of Jest's own `expect`, so callers can supply it.
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
 > = (<T = unknown>(
     actual: T,
 ) => Promisible<ExtendedMatchers<Functions, Original>>) &
@@ -149,7 +144,7 @@ export type ExtendedExpect<
  * @param customMatchers An object containing the underlying match functions.
  * @return An extended expect, with the correct extended type.
  */
-export function extend<Matchers extends MatchersFor<unknown>>(
+export function extend<Matchers extends object>(
     customMatchers: Matchers,
 ): Matchers extends MatchersFor<infer Functions>
     ? ExtendedExpect<Functions>
@@ -178,10 +173,7 @@ export function extend<Matchers extends MatchersFor<unknown>>(
  * @param expect An instance of `expect`, or an extension of it.
  * @return An extended expect, with the correct extended type.
  */
-export function extend<
-    Matchers extends MatchersFor<unknown>,
-    Original extends RawExpect,
->(
+export function extend<Matchers extends object, Original extends RawExpect>(
     customMatchers: Matchers,
     expect: Original,
 ): Matchers extends MatchersFor<infer Functions>
@@ -199,3 +191,11 @@ export function extend<
     expect.extend(customMatchers);
     return expect as unknown as ExtendedExpect<Functions, Original>;
 }
+
+// A re-export is a deliberate second reference to the same module.
+// eslint-disable-next-line no-duplicate-imports
+export type {
+    MatcherContext,
+    AsyncExpectationResult,
+    SyncExpectationResult,
+} from 'expect';
